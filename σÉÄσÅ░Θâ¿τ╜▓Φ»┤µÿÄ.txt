@@ -1,0 +1,12 @@
+天逸记账｜Formspree 意见反馈配置说明
+
+已接入你的 Formspree 表单接口：https://formspree.io/f/xnpvdqar
+
+用户在 APP 的「意见反馈」中只需选择反馈类型、填写建议并点击「提交给作者」。不需要用户拥有邮箱，也不需要填写手机号、微信或任何联系方式。提交内容会直接发送到 Formspree 后台；Formspree 会按你账户的通知设置向已验证的作者邮箱发送提醒。
+
+首次启用前请确认：
+1. 已登录 Formspree，且账号邮箱 cuimeng199912@126.com 已完成验证。
+2. Formspree 中已创建表单，表单 ID 为 xnpvdqar。
+3. 可在 Formspree 的该表单 Submissions 页面查看提交记录；通知邮箱在表单/账户设置中确认。
+
+说明：本网页已写入接口地址，不需要再部署 Google Apps Script，也不需要 Google 账号。提交成功以服务器返回成功状态为准；若 Formspree 账户尚未验证或表单受限，页面会显示提交失败提示。公开表单可能收到垃圾信息，请勿在反馈框中填写密码、身份证号等敏感资料。
