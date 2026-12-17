@@ -18,3 +18,10 @@ python3 -m http.server 4173
 - 主题切换、计算器和天气卡片
 - 完整 JSON 备份恢复及 CSV 导出
 - 浏览器本地存储与基础离线缓存
+
+## Android APK
+
+仓库根目录提供已签名的 [`天逸记账.apk`](./天逸记账.apk)，可直接传到安卓手机安装。
+
+包名：`com.tianyii.jizhang`  
+最低 Android：Android 6.0（API 23）
