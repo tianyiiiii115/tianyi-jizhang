@@ -25,3 +25,6 @@ python3 -m http.server 4173
 
 包名：`com.tianyii.jizhang`  
 最低 Android：Android 6.0（API 23）
+
+隐私政策源码：[`privacy-policy.html`](./privacy-policy.html)。商店发布前请启用 GitHub Pages，并在 AppGallery Connect 填入：
+`https://tianyiiiii115.github.io/tianyi-jizhang/privacy-policy.html`
