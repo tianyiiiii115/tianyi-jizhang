@@ -1,6 +1,10 @@
 name: Build Android APK
 
-"on": push
+"on":
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,11 +20,14 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v3
       - name: Install Android SDK platform and build tools
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build APK
-        run: bash android/build-release.sh
+        run: |
+          bash android/build-release.sh
       - name: Verify APK metadata
-        run: "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging android/build/aligned.apk
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging android/build/aligned.apk
       - uses: actions/upload-artifact@v4
         with:
           name: tianyi-jizhang-unsigned-apk
