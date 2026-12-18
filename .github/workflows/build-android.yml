@@ -1,0 +1,38 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android/**"
+      - "index.html"
+      - "privacy-policy.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "icon*.png"
+      - ".github/workflows/build-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK platform and build tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build APK
+        run: bash android/build-release.sh
+      - name: Verify APK metadata
+        run: "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging android/build/aligned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tianyi-jizhang-unsigned-apk
+          path: android/build/aligned.apk
+          if-no-files-found: error

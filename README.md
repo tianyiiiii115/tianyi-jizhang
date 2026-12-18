@@ -19,16 +19,28 @@ python3 -m http.server 4173
 - 完整 JSON 备份恢复及 CSV 导出
 - 浏览器本地存储与基础离线缓存
 
-## Android APK
+## Android
 
-仓库根目录提供已签名的 [`天逸记账.apk`](./天逸记账.apk)，可直接传到安卓手机安装。
+Android wrapper source is in `android/src/`. It serves packaged app assets from a
+local HTTPS origin, supports file selection for image/backup import, and builds
+with Android SDK 35. The legacy root `天逸记账.apk` is an earlier experience
+build; do not submit it to an app store.
 
-包名：`com.tianyii.jizhang`  
-最低 Android：Android 6.0（API 23）
+Run `bash android/build-release.sh` with Android SDK platform 35, build-tools
+35.0.0, JDK 17, and `zip` installed. It creates an **unsigned** APK at
+`android/build/aligned.apk`. Sign the APK with a release key using `apksigner`;
+keep the keystore and its passwords backed up securely and never commit them.
 
-隐私政策源码：[`privacy-policy.html`](./privacy-policy.html)。GitHub Pages 发布后使用：
-`https://tianyiiiii115.github.io/tianyi-jizhang/privacy-policy.html`
+The GitHub Actions workflow `Build Android APK` produces the same unsigned APK
+as a downloadable workflow artifact.
 
-## 商店发布状态
+Privacy policy: <https://tianyiiiii115.github.io/tianyi-jizhang/privacy-policy.html>
 
-根目录现有 APK 是早期体验包，不应直接提交应用市场：其 target SDK 为 23，且源码中的隐私告知尚未打入该包。需要按 AppGallery Connect 当前要求重新构建、检查兼容性并签名。体验包的签名私钥没有保留；首次正式上架时请使用新生成的 release keystore，并将 keystore 和密码安全备份，切勿提交到代码仓库。
+## Store readiness
+
+The app and privacy disclosure need to describe the exact same release. The
+current code was modified with AI assistance; disclose that truthfully wherever
+the selected platform or registration form asks. The app-market copyright
+certificate, any required security assessment report, developer declarations,
+and regulatory filing must be obtained or completed through their respective
+official processes; this repository does not contain substitutes for them.
