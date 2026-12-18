@@ -14,6 +14,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collections;
@@ -90,7 +91,30 @@ public final class MainActivity extends Activity {
         });
 
         setContentView(webView);
-        webView.loadUrl("https://" + ASSET_HOST + "/assets/index.html?native=1");
+        loadAppHtml();
+    }
+
+    private void loadAppHtml() {
+        try (InputStream input = getAssets().open("assets/index.html");
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+            String html = new String(output.toByteArray(), "UTF-8");
+            webView.loadDataWithBaseURL(
+                    "https://" + ASSET_HOST + "/assets/index.html?native=1",
+                    html,
+                    "text/html",
+                    "UTF-8",
+                    null);
+        } catch (IOException exception) {
+            android.util.Log.e("TianyiJizhang", "Unable to load packaged app", exception);
+            android.widget.TextView error = new android.widget.TextView(this);
+            error.setText("应用页面读取失败，请重新安装。");
+            setContentView(error);
+        }
     }
 
     private WebResourceResponse serveAsset(String path) {
@@ -100,7 +124,11 @@ public final class MainActivity extends Activity {
         String assetPath = path.substring(1);
         try {
             InputStream stream = getAssets().open(assetPath);
-            return new WebResourceResponse(contentType(assetPath), null, stream);
+            String mimeType = contentType(assetPath);
+            String encoding = mimeType.startsWith("text/")
+                    || mimeType.contains("javascript")
+                    || mimeType.contains("json") ? "UTF-8" : null;
+            return new WebResourceResponse(mimeType, encoding, stream);
         } catch (IOException exception) {
             return notFound();
         }
