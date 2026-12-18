@@ -95,7 +95,7 @@ public final class MainActivity extends Activity {
     }
 
     private void loadAppHtml() {
-        try (InputStream input = getAssets().open("assets/index.html");
+        try (InputStream input = getAssets().open("index.html");
              ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[8192];
             int count;
@@ -121,7 +121,7 @@ public final class MainActivity extends Activity {
         if (path == null || !path.startsWith("/assets/") || path.contains("..")) {
             return notFound();
         }
-        String assetPath = path.substring(1);
+        String assetPath = path.substring("/assets/".length());
         try {
             InputStream stream = getAssets().open(assetPath);
             String mimeType = contentType(assetPath);
