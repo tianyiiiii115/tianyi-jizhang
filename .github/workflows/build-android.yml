@@ -1,16 +1,6 @@
 name: Build Android APK
 
-"on":
-  workflow_dispatch: {}
-  push:
-    paths:
-      - "android/**"
-      - "index.html"
-      - "privacy-policy.html"
-      - "manifest.webmanifest"
-      - "sw.js"
-      - "icon*.png"
-      - ".github/workflows/build-android.yml"
+on: [workflow_dispatch, push]
 
 permissions:
   contents: read
