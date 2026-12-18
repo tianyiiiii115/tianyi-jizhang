@@ -1,6 +1,6 @@
 name: Build Android APK
 
-on: push
+"on": push
 
 permissions:
   contents: read
